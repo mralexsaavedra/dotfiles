@@ -102,19 +102,30 @@ install_claude_code() {
     curl -fsSL https://claude.ai/install.sh | bash
 }
 
-# Same local MCP servers as the Mac (user scope, idempotent).
+# MCP servers (idempotent): engram for every session, the rest per project.
 add_mcp_servers() {
     command -v claude >/dev/null 2>&1 || return 0
     print_in_purple "\n • Configuring MCP servers...\n"
     if ! claude mcp get engram >/dev/null 2>&1 && command -v engram >/dev/null 2>&1; then
         claude mcp add --scope user engram -- "$(command -v engram)" mcp --tools=agent
     fi
-    if ! claude mcp get codegraph >/dev/null 2>&1 && command -v codegraph >/dev/null 2>&1; then
-        claude mcp add --scope user codegraph -- codegraph serve --mcp
-    fi
-    if ! claude mcp get context7 >/dev/null 2>&1; then
-        claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp
-    fi
+    # codegraph and context7 only in code projects (local scope, which also reaches their worktrees):
+    # each one costs ~120-145 MiB per session, and dev caps all sessions together (homelab STATUS.md #31).
+    local dir
+    for dir in homelab mralexsaavedra.com lookiero/bo-front lookiero/labs-front-legacy \
+        lookiero/labs-front-legacy-config lookiero/sty-sp-front lookiero/user-area-front \
+        lookiero/user-area-front-config; do
+        [[ -d "$HOME/Developer/$dir" ]] || continue
+        (
+            cd "$HOME/Developer/$dir" || exit 0
+            if ! claude mcp get codegraph >/dev/null 2>&1 && command -v codegraph >/dev/null 2>&1; then
+                claude mcp add --scope local codegraph -- codegraph serve --mcp
+            fi
+            if ! claude mcp get context7 >/dev/null 2>&1; then
+                claude mcp add --scope local context7 -- npx -y --package=@upstash/context7-mcp@2.2.5 -- context7-mcp
+            fi
+        )
+    done
 }
 
 # settings.json is not in dotfiles (Claude Code and gentle-ai write to it): only set the status line.
