@@ -643,6 +643,13 @@ Keep the board current without being asked:
 - Notes: one short line per change, dated, appended at the end. Titles in Spanish.
 - Scheduled jobs: update only the task they belong to (note + `updated`); never create tasks.
 - `loop` tasks: titles and status only. Never health figures or medical data on the board.
+- **Scheduled tasks list:** the board also lists every scheduled task (collection `schedules`,
+  view "Programadas"): dev systemd timers and cron, the Mac Claude app's local tasks
+  (`~/.claude/scheduled-tasks/`) and claude.ai scheduled tasks. When you create, change, pause or
+  delete one, update its doc in the same turn (id `s-<slug>`; fields `name`, `where`
+  `dev`|`mac`|`cloud`, `kind`, `ref` (unit, path or trigger id), `project`, `when` (Spanish, short),
+  `next` (ISO 8601 UTC or empty), `status` `activa`|`pausa`|`una_vez`, `what` (one Spanish line),
+  `updated`). Delete the doc when the task is removed or a one-off has run.
 - If `ArtifactData` is not available (headless `claude -p` runs and sessions started from
   claude.ai/code lack it; sessions started with `claude` on dev, Remote Control included, have
   it), skip the board and
