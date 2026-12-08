@@ -33,6 +33,7 @@ REPOS=(
     manual-connections
     mralexsaavedra.com
     nxnative
+    video
 )
 
 DRY_RUN=false
