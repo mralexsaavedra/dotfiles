@@ -91,7 +91,7 @@ Prefer keeping shared defaults in tracked files and machine-specific values in `
 - `scripts/` — setup/maintenance automation (`linux-setup.sh`, `setup-services-linux.sh` for Linux).
 - `macos/` — LaunchAgent templates. `linux/systemd/` — systemd user unit templates.
 - Daily update (macOS): a local scheduled task of the Claude desktop app (`daily-update`, weekdays 09:00, folder `~/Developer/dotfiles`, prompt «Lee scripts/daily-update-task.md y síguelo») runs `scripts/daily-update.sh` and reports or diagnoses it. It replaced the `com.alex.daily-update` LaunchAgent; `scripts/setup-services.sh` removes that agent if present.
-- Claude Code Remote Control (macOS): `scripts/setup-claude-rc.sh` installs one LaunchAgent per repository listed in it (`com.alex.claude-rc.<repo>`, from `macos/com.alex.claude-rc.plist`), so each folder appears under Code > Devices in the Claude app and new sessions start in their own worktree. Untrusted folders are skipped: run `claude` once there and accept the trust dialog first. `-n` is a dry run; unchanged agents keep running.
+- Claude Code Remote Control (macOS): served by the Claude desktop app itself (Settings > Code > Remote Control, "Continue and start new sessions"; the app offers only a few folders at a time, so pin the ones to reach from the phone). It replaced one `com.alex.claude-rc.<repo>` LaunchAgent per repository on 2026-12-16; `scripts/setup-services.sh` removes those agents if present, because they block the app from serving the same folder.
 - `ides/` — layered editor config (`base` + per-editor deltas + `ai/copilot`).
 - `git/`, `gh/`, `ghostty/`, `vim/`, `raycast/` — tool-specific configs.
 - `claude-code-settings/` — Claude Code settings shared with Linux (not stowed).

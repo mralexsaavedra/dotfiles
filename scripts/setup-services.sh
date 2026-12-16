@@ -48,5 +48,13 @@ if [ -f "$old_agent" ]; then
     print_success "com.alex.daily-update LaunchAgent removed (now a Claude scheduled task)"
 fi
 
-# 3. Claude Code Remote Control, one server per repository (Code > Devices in the Claude app)
-"$SCRIPT_DIR/setup-claude-rc.sh"
+# 3. Claude Code Remote Control: since 2026-12-16 the Claude desktop app serves the folders itself
+#    (Settings > Code > Remote Control). Remove the per-repository servers that used to do it: while
+#    one runs, the app cannot register its folder ("folder_taken").
+for rc_agent in "$HOME"/Library/LaunchAgents/com.alex.claude-rc.*.plist; do
+    [ -f "$rc_agent" ] || continue
+    rc_label=$(basename "$rc_agent" .plist)
+    launchctl bootout "gui/$(id -u)/$rc_label" 2>/dev/null || true
+    rm -f "$rc_agent"
+    print_success "$rc_label LaunchAgent removed (now served by the Claude desktop app)"
+done
