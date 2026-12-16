@@ -623,7 +623,8 @@ Permission to develop locally does not authorize remote execution or file transf
 
 The owner's tasks for every project live in the private artifact "Cola de trabajo":
 https://claude.ai/artifact/4SpHkPvRAM3jDjgeW11k3K. Read and write it with the `ArtifactData` tool
-(load it with ToolSearch), collection `tasks`. Fields: `title`, `project` (a doc id from collection
+or, where it is absent, with the claude-artifacts `db_query` / `db_get` / `db_write` tools
+(ToolSearch "ArtifactData" finds either), collection `tasks`. Fields: `title`, `project` (a doc id from collection
 `projects`: personal, lookiero, loop, homelab, mac, tesla, dotfiles, mralexsaavedra.com,
 remote-sessions), `component` (optional; one of that project's `components`, e.g. lookiero:
 sty-sp-front, bo-front, labs-legacy, user-area; set it from the repo you work in), `status` (`pendiente` | `en_curso` | `revisar` | `hecho`),
@@ -650,7 +651,7 @@ Keep the board current without being asked:
   `dev`|`mac`|`cloud`, `kind`, `ref` (unit, path or trigger id), `project`, `when` (Spanish, short),
   `next` (ISO 8601 UTC or empty), `status` `activa`|`pausa`|`una_vez`, `what` (one Spanish line),
   `updated`). Delete the doc when the task is removed or a one-off has run.
-- If `ArtifactData` is not available (headless `claude -p` runs and sessions started from
-  claude.ai/code lack it; sessions started with `claude` on dev, Remote Control included, have
-  it), skip the board and
+- If neither `ArtifactData` nor the `db_*` tools are available (headless `claude -p` runs and
+  sessions started from claude.ai/code may lack `ArtifactData`; check for the `db_*` tools first),
+  skip the board and
   end your reply with the board change the owner should make by hand.
