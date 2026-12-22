@@ -4,7 +4,7 @@ Run by the Claude desktop app's local scheduled task `daily-update` (weekdays 09
 
 Talk to the owner in Spanish (Spain). Keep it short.
 
-1. Run `bash scripts/daily-update.sh` in the foreground and wait for it (a few minutes). It writes only to `~/Library/Logs/daily-update.log`; it pulls dotfiles, runs `brew update` + `brew upgrade`, `gentle-ai sync`, restarts `engram serve` if it was upgraded and runs `brew cleanup`.
+1. Run `bash scripts/daily-update.sh` in the foreground and wait for it (a few minutes). It writes only to `~/Library/Logs/daily-update.log`; it pulls dotfiles, runs `brew update` + `brew upgrade`, `gentle-ai sync`, brings the `user:*` blocks of `~/.claude/CLAUDE.md` from dotfiles, restarts `engram serve` if it was upgraded and runs `brew cleanup`.
 2. Read this run's part of the log: from the last line that starts with `=== ` to the end.
 3. Report:
    - All fine: one line, for example "Actualización diaria: 4 paquetes (gentle-ai 1.2 → 1.3, …), gentle-ai sincronizado".

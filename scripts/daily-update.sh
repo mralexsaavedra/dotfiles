@@ -5,7 +5,7 @@
 #   0. git pull --ff-only of ~/Developer/dotfiles, so skill and config changes made on the other machine
 #      (Mac or the dev LXC) arrive here; a diverged or blocked pull is reported
 #   1. brew update + upgrade (also updates gentle-ai, engram and gga from their taps)
-#   2. gentle-ai sync
+#   2. gentle-ai sync, then the `user:*` blocks of CLAUDE.md from dotfiles (local edits are kept and reported)
 #   3. restart `engram serve` when the running daemon is older than the installed binary
 #   4. brew cleanup
 # Ends with a summary line in the log ("Done: …", plus "Problems: …" on failure); on macOS the
@@ -50,6 +50,11 @@ fi
 # 2. gentle-ai
 if command -v gentle-ai >/dev/null; then
   gentle-ai sync || problems+=("gentle-ai sync")
+fi
+
+# 2b. the owner's `user:*` blocks of CLAUDE.md, which gentle-ai sync leaves alone
+if [ -d "$DOTFILES/.git" ] && [ -f "$HOME/.claude/CLAUDE.md" ]; then
+  python3 "$DOTFILES/scripts/sync-claude-user-blocks.py" "$DOTFILES" || problems+=("CLAUDE.md user blocks (see log)")
 fi
 
 # 3. engram daemon running an older version than the installed binary

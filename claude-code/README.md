@@ -2,7 +2,7 @@
 
 Claude Code is the only AI agent configured here.
 
-- `.claude/CLAUDE.md`: copy of `~/.claude/CLAUDE.md`, managed by `gentle-ai sync`; refresh it with `make sync-ai`.
+- `.claude/CLAUDE.md`: copy of `~/.claude/CLAUDE.md`, managed by `gentle-ai sync`; refresh it with `make sync-ai`. Personal sections go inside `<!-- user:NAME -->` … `<!-- /user:NAME -->` markers: the daily update copies those blocks from this repo to each machine (`scripts/sync-claude-user-blocks.py`). After editing one live, run `make sync-ai` and commit; until then the daily update keeps the edit and reports it.
 - `.claude/skills/`: all skills (gentle-ai managed plus personal ones such as `vacaciones`); `~/.claude/skills` is a symlink to this folder.
 - `~/.config/claude-skills/work.md` (not in this repo, create it per machine): private work values (accounts, IDs, channels) that `bandeja`, `evento` and `vacaciones` read through `{{KEY}}` placeholders.
 
