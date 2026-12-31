@@ -3,8 +3,8 @@
 
 Only `<!-- user:NAME -->` ... `<!-- /user:NAME -->` blocks are touched; everything else in the live
 file belongs to `gentle-ai sync`. A live block that differs is replaced only when it matches an
-older committed version (this machine is behind). Otherwise it holds a local edit: it is kept and
-reported, and the exit code is 1.
+older committed version (this machine is behind), and removed when the repo no longer has it.
+Otherwise it holds a local edit: it is kept and reported, and the exit code is 1.
 
 Usage: sync-claude-user-blocks.py [REPO] [LIVE_FILE]
 """
@@ -65,7 +65,14 @@ def main():
                 print(f"CLAUDE.md: updated user:{name}")
             else:
                 edited.append(name)
-    edited += [name for name in current if name not in wanted]
+    for name in current:
+        if name in wanted:
+            continue
+        if current[name] in committed_versions(repo, name):
+            text = text.replace("\n\n" + current[name], "").replace(current[name], "")
+            print(f"CLAUDE.md: removed user:{name}")
+        else:
+            edited.append(name)
 
     if text != original:
         write_atomically(live_path, text)
