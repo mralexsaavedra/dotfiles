@@ -151,8 +151,8 @@ configure_statusline() {
 # warp@claude-code-warp, which only works inside the Warp terminal.
 MARKETPLACES=(anthropics/claude-plugins-official Gentleman-Programming/engram midudev/better-claude)
 PLUGINS=(engram@engram claude-code-setup@claude-plugins-official
-    after@better-claude commit@better-claude image-preview@better-claude narrator@better-claude
-    sub-meter@better-claude think-hard@better-claude token-meter@better-claude use-haiku@better-claude)
+    after@better-claude commit@better-claude image-preview@better-claude
+    sub-meter@better-claude think-hard@better-claude use-haiku@better-claude)
 
 install_plugins() {
     command -v claude >/dev/null 2>&1 || return 0
@@ -168,11 +168,6 @@ install_plugins() {
         fi
         claude plugin install "$plugin" || print_warning "Could not install plugin" "$plugin"
     done
-    # Same plugin options as the Mac (settings.json pluginConfigs).
-    local settings="$HOME/.claude/settings.json" tmp
-    tmp=$(mktemp)
-    jq '.pluginConfigs["narrator@better-claude"].options.language = "es"' "$settings" > "$tmp"
-    mv "$tmp" "$settings"
 }
 
 # The tracked .gitconfig uses the macOS keychain helper and signs commits with
